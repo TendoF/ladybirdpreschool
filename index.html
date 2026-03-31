@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Lady Bird Pre and Junior School</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+  :root {
+    --blue: #00aeef;
+    --gold: #c9a227;
+    --dark: #1a1a2e;
+    --navy: #16213e;
+    --white: #ffffff;
+    --gray: #6c757d;
+    --light: #f8f9fa;
+    --text: #333333;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family:'Barlow', sans-serif; color:var(--text); overflow-x:hidden; }
+
+  /* NAVBAR */
+  nav {
+    position: sticky; top: 0; z-index: 1000;
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(0,0,0,.1);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 40px;
+    animation: slideDown .5s ease;
+  }
+  @keyframes slideDown { from{transform:translateY(-60px);opacity:0} to{transform:translateY(0);opacity:1} }
+  .logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+  .logo-icon {
+    width:54px; height:54px; border-radius:50%;
+    background: linear-gradient(135deg, var(--blue), var(--navy));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Barlow Condensed',sans-serif; font-size:22px; font-weight:900; color:#fff;
+    box-shadow: 0 4px 14px rgba(0,174,239,.4);
+    transition: transform .3s;
+    flex-shrink:0;
+  }
+  .logo:hover .logo-icon { transform: rotate(10deg) scale(1.05); }
+  .logo-text { display:flex; flex-direction:column; line-height:1.1; }
+  .logo-text span:first-child { font-size:10px; color:var(--gray); font-weight:600; letter-spacing:1px; text-transform:uppercase; }
+  .logo-text span:last-child { font-size:14px; color:var(--navy); font-weight:700; }
+
+  .nav-links { display:flex; align-items:center; gap:4px; list-style:none; }
+  .nav-links > li { position:relative; }
+  .nav-links > li > a {
+    display:flex; align-items:center; gap:5px;
+    padding: 8px 12px;
+    font-size:12px; font-weight:700; letter-spacing:.5px; text-transform:uppercase;
+    color: var(--dark); text-decoration:none;
+    border-radius:4px;
+    transition: color .2s;
+  }
+  .nav-links > li > a:hover { color:var(--blue); }
+  .nav-links > li > a i { font-size:10px; transition: transform .2s; }
+  .nav-links > li:hover > a i { transform: rotate(180deg); }
+
+  .dropdown {
+    position:absolute; top:calc(100% + 4px); left:0;
+    background:#fff; border-top: 3px solid var(--blue);
+    min-width:210px; border-radius:0 0 6px 6px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.12);
+    opacity:0; visibility:hidden; transform:translateY(8px);
+    transition: all .25s ease; list-style:none; z-index:999;
+  }
+  .nav-links > li:hover .dropdown { opacity:1; visibility:visible; transform:translateY(0); }
+  .dropdown li a {
+    display:block; padding:10px 16px;
+    font-size:12px; font-weight:600; color:var(--dark); text-decoration:none;
+    text-transform:uppercase; letter-spacing:.4px;
+    transition: background .2s, color .2s;
+  }
+  .dropdown li a:hover { background:var(--blue); color:#fff; }
+
+  .nav-register {
+    display:flex; align-items:center; gap:8px;
+    background:var(--blue); color:#fff;
+    padding:10px 20px; border-radius:4px;
+    font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.5px;
+    text-decoration:none; white-space:nowrap;
+    transition: background .2s, transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 14px rgba(0,174,239,.35);
+  }
+  .nav-register:hover { background:#0096ce; transform:translateY(-2px); box-shadow:0 6px 20px rgba(0,174,239,.5); }
+
+  /* HERO SLIDER */
+  .hero { position:relative; height:520px; overflow:hidden; }
+  .slide {
+    position:absolute; inset:0; opacity:0; transition: opacity 1.2s ease;
+    background-size:cover; background-position:center;
+  }
+  .slide.active { opacity:1; }
+  .slide::after {
+    content:''; position:absolute; inset:0;
+    background: linear-gradient(to right, rgba(0,0,0,.65) 40%, rgba(0,0,0,.15));
+  }
+  .slide-1 { background-image: url('lb3.jpeg'); }
+  .slide-2 { background-image: url('https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1400&q=80'); }
+  .slide-3 { background-image: url('lb3.jpeg'); }
+  .hero-content {
+    position:absolute; z-index:2; inset:0;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:0 80px;
+  }
+  .hero-content h1 {
+    font-family:'Barlow Condensed',sans-serif; font-weight:900;
+    font-size:clamp(36px,5vw,66px); color:#fff; text-transform:uppercase;
+    line-height:1.05; letter-spacing:1px;
+    text-shadow: 0 2px 20px rgba(0,0,0,.4);
+  }
+  .hero-content p { margin-top:12px; color:rgba(255,255,255,.9); font-size:18px; font-weight:500; }
+  .hero-btn {
+    display:inline-flex; align-items:center; gap:8px;
+    margin-top:28px; padding:13px 30px;
+    background:var(--blue); color:#fff; text-decoration:none;
+    font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.5px;
+    border-radius:4px; width:fit-content;
+    transition: background .2s, transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 18px rgba(0,174,239,.5);
+  }
+  .hero-btn:hover { background:#0096ce; transform:translateY(-3px); box-shadow:0 8px 24px rgba(0,174,239,.6); }
+  .slider-dots {
+    position:absolute; bottom:20px; left:50%; transform:translateX(-50%);
+    display:flex; gap:8px; z-index:3;
+  }
+  .dot {
+    width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,.5);
+    cursor:pointer; transition: background .3s, transform .3s;
+  }
+  .dot.active { background:#fff; transform:scale(1.3); }
+
+  /* WELCOME */
+  .welcome { padding:70px 80px; display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+  .welcome-text h2 { font-size:13px; font-weight:700; color:var(--gray); text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; }
+  .welcome-text h3 { font-family:'Barlow Condensed',sans-serif; font-size:40px; font-weight:900; color:var(--blue); line-height:1.1; margin-bottom:20px; }
+  .welcome-text p { color:#555; line-height:1.8; font-size:15px; margin-bottom:14px; }
+  .read-more-btn {
+    display:inline-block; padding:11px 26px;
+    background:var(--blue); color:#fff; text-decoration:none;
+    font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.5px;
+    border-radius:4px; margin-top:10px;
+    transition: background .2s, transform .2s;
+  }
+  .read-more-btn:hover { background:#0096ce; transform:translateY(-2px); }
+  .welcome-features { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .feature-item {
+    display:flex; flex-direction:column; align-items:center; text-align:center; gap:12px;
+    padding:24px 16px; border:1px solid #eee; border-radius:8px;
+    transition: box-shadow .3s, transform .3s;
+  }
+  .feature-item:hover { box-shadow:0 8px 30px rgba(0,174,239,.15); transform:translateY(-5px); }
+  .feature-item i { font-size:42px; color:var(--blue); }
+  .feature-item span { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--dark); }
+
+  /* COURSES */
+  .courses-section { background:var(--light); padding:70px 80px; }
+  .section-label { font-size:13px; font-weight:700; color:var(--gray); text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; }
+  .section-title { font-family:'Barlow Condensed',sans-serif; font-size:42px; font-weight:900; color:var(--blue); margin-bottom:40px; }
+  .courses-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  .course-card {
+    background: linear-gradient(160deg, #1a1a3e, #16213e);
+    border: 2px solid var(--gold); border-radius:8px;
+    padding:35px 18px 28px; text-align:center;
+    transition: transform .3s, box-shadow .3s;
+    cursor:pointer;
+  }
+  .course-card:hover { transform:translateY(-8px); box-shadow:0 16px 40px rgba(0,0,0,.3); }
+  .course-card i { font-size:52px; color:var(--blue); margin-bottom:16px; display:block; }
+  .course-card h4 { font-family:'Barlow Condensed',sans-serif; font-size:20px; font-weight:800; color:var(--blue); text-transform:uppercase; letter-spacing:.5px; margin-bottom:8px; }
+  .course-card .cert { font-size:13px; color:rgba(255,255,255,.7); display:flex; align-items:center; justify-content:center; gap:6px; margin-bottom:20px; }
+  .course-card .cert i { font-size:14px; color:rgba(255,255,255,.6); margin-bottom:0; display:inline; }
+  .view-btn {
+    display:inline-flex; align-items:center; gap:6px; padding:9px 18px;
+    background:var(--blue); color:#fff; text-decoration:none;
+    font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.5px;
+    border-radius:4px; transition: background .2s;
+  }
+  .view-btn:hover { background:#0096ce; }
+
+  /* STATS */
+  .stats-banner {
+    background: linear-gradient(135deg, var(--navy), var(--dark));
+    padding:60px 80px; display:grid; grid-template-columns:repeat(4,1fr); gap:20px;
+  }
+  .stat-item { text-align:center; }
+  .stat-num { font-family:'Barlow Condensed',sans-serif; font-size:56px; font-weight:900; color:var(--blue); line-height:1; }
+  .stat-label { font-size:12px; font-weight:700; color:#fff; text-transform:uppercase; letter-spacing:.5px; margin-top:6px; }
+
+  /* ABOUT */
+  .about-section { padding:70px 80px; display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+  .about-image { position:relative; }
+  .about-image img { width:100%; height:420px; object-fit:cover; border-radius:8px; display:block; }
+  .about-badge {
+    position:absolute; bottom:-20px; right:-20px;
+    background:var(--blue); color:#fff;
+    padding:20px 24px; border-radius:8px; text-align:center;
+    box-shadow:0 8px 30px rgba(0,174,239,.4);
+  }
+  .about-badge .big { display:block; font-family:'Barlow Condensed',sans-serif; font-size:44px; font-weight:900; line-height:1; }
+  .about-badge small { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; }
+  .about-content h2 { font-size:13px; font-weight:700; color:var(--gray); text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; }
+  .about-content h3 { font-family:'Barlow Condensed',sans-serif; font-size:40px; font-weight:900; color:var(--blue); margin-bottom:20px; line-height:1.1; }
+  .about-content p { color:#555; line-height:1.8; font-size:15px; margin-bottom:14px; }
+  .about-list { list-style:none; margin:20px 0; }
+  .about-list li { display:flex; align-items:center; gap:10px; margin-bottom:10px; font-size:15px; color:var(--dark); font-weight:600; }
+  .about-list li i { color:var(--blue); font-size:16px; }
+
+  /* GALLERY */
+  .gallery-section { background:var(--light); padding:70px 80px; }
+  .gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .gallery-item { position:relative; overflow:hidden; border-radius:8px; aspect-ratio:4/3; cursor:pointer; }
+  .gallery-item img { width:100%; height:100%; object-fit:cover; transition:transform .4s ease; }
+  .gallery-item:hover img { transform:scale(1.08); }
+  .gallery-overlay {
+    position:absolute; inset:0; background:rgba(0,174,239,.7);
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; transition:opacity .3s;
+  }
+  .gallery-item:hover .gallery-overlay { opacity:1; }
+  .gallery-overlay i { color:#fff; font-size:36px; }
+
+  /* FAQ */
+  .faq-section { padding:70px 80px; display:grid; grid-template-columns:200px 1fr; gap:50px; }
+  .faq-nav { list-style:none; position:sticky; top:80px; align-self:start; }
+  .faq-nav li { margin-bottom:4px; }
+  .faq-nav li a {
+    display:block; padding:8px 12px; font-size:12px; font-weight:700;
+    text-transform:uppercase; letter-spacing:.5px;
+    color:var(--dark); text-decoration:none;
+    border-left:3px solid transparent;
+    transition: color .2s, border-color .2s, padding-left .2s;
+  }
+  .faq-nav li a:hover { color:var(--blue); border-left-color:var(--blue); padding-left:18px; }
+  .faq-group { margin-bottom:50px; }
+  .faq-group h2 { font-family:'Barlow Condensed',sans-serif; font-size:34px; font-weight:900; color:var(--blue); text-transform:uppercase; letter-spacing:1px; margin-bottom:20px; }
+  .faq-item { border-bottom:1px solid #eee; }
+  .faq-q {
+    display:flex; align-items:center; gap:12px;
+    padding:16px 0; cursor:pointer;
+    font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.5px;
+    color:var(--dark); transition: color .2s; user-select:none;
+  }
+  .faq-q:hover { color:var(--blue); }
+  .faq-q i { color:var(--blue); font-size:13px; transition:transform .3s; }
+  .faq-q.open i { transform:rotate(180deg); }
+  .faq-a { max-height:0; overflow:hidden; transition:max-height .35s ease; }
+  .faq-a p { padding:0 0 16px 26px; color:#555; font-size:15px; line-height:1.7; }
+
+  /* CONTACT */
+  .contact-section { background:var(--light); padding:70px 80px; display:grid; grid-template-columns:1fr 1fr; gap:50px; }
+  .contact-info h2 { font-size:13px; font-weight:700; color:var(--gray); text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; }
+  .contact-info h3 { font-family:'Barlow Condensed',sans-serif; font-size:42px; font-weight:900; color:var(--blue); margin-bottom:30px; line-height:1.1; }
+  .loc-card { background:#fff; border-radius:8px; padding:20px; margin-bottom:16px; box-shadow:0 2px 12px rgba(0,0,0,.06); }
+  .loc-card h4 { font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.5px; color:var(--dark); margin-bottom:8px; }
+  .loc-card p { font-size:14px; color:#555; display:flex; align-items:flex-start; gap:8px; }
+  .loc-card p i { color:var(--blue); margin-top:3px; flex-shrink:0; }
+  .contact-bar {
+    background:var(--dark); border-radius:8px; padding:20px;
+    display:flex; flex-direction:column; gap:10px; margin-top:16px;
+  }
+  .contact-bar a { color:var(--blue); text-decoration:none; font-size:14px; display:flex; align-items:center; gap:10px; transition: color .2s; }
+  .contact-bar a:hover { color:#fff; }
+  .contact-form { background:var(--blue); border-radius:8px; padding:36px; }
+  .contact-form h3 { font-family:'Barlow Condensed',sans-serif; font-size:28px; font-weight:900; color:#fff; text-align:center; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; }
+  .contact-form .sub { text-align:center; color:rgba(255,255,255,.8); font-size:13px; margin-bottom:24px; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+  .form-g { display:flex; flex-direction:column; gap:6px; }
+  .form-g label { font-size:11px; font-weight:700; color:#fff; text-transform:uppercase; letter-spacing:.5px; }
+  .form-g input, .form-g textarea {
+    padding:11px 14px; border:none; border-radius:4px;
+    font-size:14px; color:var(--dark); background:#fff;
+    font-family:'Barlow',sans-serif; outline:none;
+    transition: box-shadow .2s;
+  }
+  .form-g input:focus, .form-g textarea:focus { box-shadow:0 0 0 3px rgba(255,255,255,.4); }
+  .form-g textarea { resize:vertical; min-height:120px; }
+  .submit-btn {
+    width:100%; padding:14px; margin-top:10px;
+    background:var(--dark); color:#fff; border:none;
+    font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.5px;
+    border-radius:4px; cursor:pointer; font-family:'Barlow',sans-serif;
+    transition: background .2s, transform .2s;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+  }
+  .submit-btn:hover { background:#000; transform:translateY(-2px); }
+
+  /* FOOTER */
+  footer { background:var(--dark); color:#fff; padding:60px 80px 30px; }
+  .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; margin-bottom:40px; }
+  .footer-brand p { color:rgba(255,255,255,.6); font-size:14px; line-height:1.8; margin-top:14px; max-width:280px; }
+  .footer-social { display:flex; gap:10px; margin-top:16px; }
+  .footer-social a {
+    width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,.1);
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; text-decoration:none; transition: background .2s, transform .2s;
+  }
+  .footer-social a:hover { background:var(--blue); transform:translateY(-3px); }
+  .footer-col h4 { font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.5px; color:var(--blue); margin-bottom:16px; }
+  .footer-col ul { list-style:none; display:flex; flex-direction:column; gap:8px; }
+  .footer-col ul li a { color:rgba(255,255,255,.6); text-decoration:none; font-size:14px; transition: color .2s; display:flex; align-items:center; gap:8px; }
+  .footer-col ul li a i { font-size:11px; }
+  .footer-col ul li a:hover { color:var(--blue); }
+  .footer-bottom { border-top:1px solid rgba(255,255,255,.1); padding-top:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+  .footer-bottom p { color:rgba(255,255,255,.4); font-size:13px; }
+
+  /* WhatsApp */
+  .wa-btn {
+    position:fixed; bottom:28px; right:28px; z-index:9999;
+    width:54px; height:54px; border-radius:50%;
+    background:#25d366; color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-size:26px; text-decoration:none;
+    box-shadow:0 4px 20px rgba(37,211,102,.5);
+    transition: transform .3s;
+    animation: waPulse 2s infinite;
+  }
+  @keyframes waPulse { 0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.5)} 50%{box-shadow:0 4px 40px rgba(37,211,102,.8)} }
+  .wa-btn:hover { transform:scale(1.15); }
+
+  /* Reveal */
+  .reveal { opacity:0; transform:translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.vis { opacity:1; transform:translateY(0); }
+
+  @media(max-width:1100px){
+    nav{padding:10px 20px;}
+    .welcome,.about-section,.contact-section{padding:50px 24px;grid-template-columns:1fr;}
+    .courses-section,.gallery-section,.faq-section,.stats-banner,.footer{padding:50px 24px;}
+    .courses-grid{grid-template-columns:repeat(2,1fr);}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .faq-section{grid-template-columns:1fr;}
+    .faq-nav{position:static;display:flex;flex-wrap:wrap;gap:6px;}
+    .stats-banner{grid-template-columns:repeat(2,1fr);}
+    .hero-content{padding:0 40px;}
+  }
+  @media(max-width:768px){
+    .nav-links{display:none;}
+    .courses-grid{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    .hero-content{padding:0 24px;}
+    .welcome-features{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a class="logo" href="#">
+    <div class="logo-icon">LB</div>
+    <div class="logo-text">
+      <span>Lady Bird</span>
+      <span>Pre &amp; Junior School</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li>
+      <a href="#courses">Grades <i class="fas fa-chevron-down"></i></a>
+      <ul class="dropdown">
+        <li><a href="#">ECD Centre (0–5 yrs)</a></li>
+        <li><a href="#">Grade 1 – 3</a></li>
+        <li><a href="#">Grade 4 – 7</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#about">About Us <i class="fas fa-chevron-down"></i></a>
+      <ul class="dropdown">
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Our Team</a></li>
+        <li><a href="#">Values</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#gallery">Gallery <i class="fas fa-chevron-down"></i></a>
+      <ul class="dropdown">
+        <li><a href="#">School Life</a></li>
+        <li><a href="#">Events</a></li>
+        <li><a href="#">Graduations</a></li>
+      </ul>
+    </li>
+    <li><a href="#contact">Events</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-register"><i class="fas fa-user-plus"></i> Register</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="slide slide-1 active"></div>
+  <div class="slide slide-2"></div>
+  <div class="slide slide-3"></div>
+  <div class="hero-content">
+    <h1 id="hero-h1">Begin Your Future<br>With Us</h1>
+    <p id="hero-sub">Study With The Right School</p>
+    <a href="#contact" class="hero-btn" id="hero-btn">Register Today <i class="fas fa-arrow-right"></i></a>
+  </div>
+  <div class="slider-dots">
+    <span class="dot active" data-i="0"></span>
+    <span class="dot" data-i="1"></span>
+    <span class="dot" data-i="2"></span>
+  </div>
+</section>
+
+<!-- WELCOME -->
+<section class="welcome reveal">
+  <div class="welcome-text">
+    <h2>Welcome To</h2>
+    <h3>Lady Bird Pre and Junior School</h3>
+    <p>Lady Bird Pre and Junior School is a registered ECD centre and Junior School located at No. 6 Glamorgan, Queens Park East, Bulawayo. We aim to provide an excellent start for our learners through a nurturing, safe and academically enriching environment.</p>
+    <p>We offer quality education from ECD level through to Junior School, following an approved curriculum that focuses on the holistic development of every child. Our dedicated team of educators is passionate about shaping young minds and building strong foundations for lifelong learning.</p>
+    <p>The school is divided into ECD (3 months – 5 years), Infant School (Grade 1–3), and Junior School (Grade 4–7). After-school activities include trips, fun-day excursions, and graduation celebrations.</p>
+    <a href="#about" class="read-more-btn">Read More</a>
+  </div>
+  <div class="welcome-features">
+    <div class="feature-item">
+      <i class="fas fa-chart-line"></i>
+      <span>Higher Pass Rates</span>
+    </div>
+    <div class="feature-item">
+      <i class="fas fa-user-graduate"></i>
+      <span>Qualified &amp; Experienced Teachers</span>
+    </div>
+    <div class="feature-item">
+      <i class="fas fa-book-open"></i>
+      <span>All-in-One Learning Resources</span>
+    </div>
+    <div class="feature-item">
+      <i class="fas fa-video"></i>
+      <span>Video Tutorials Available</span>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="courses-section reveal" id="courses">
+  <p class="section-label">What We Offer</p>
+  <h2 class="section-title">Our Programmes</h2>
+  <div class="courses-grid">
+    <div class="course-card">
+      <i class="fas fa-baby"></i>
+      <h4>ECD Centre</h4>
+      <div class="cert"><i class="fas fa-graduation-cap"></i> 3 Months – 5 Years</div>
+      <a href="#contact" class="view-btn">View This Programme <i class="fas fa-external-link-alt"></i></a>
+    </div>
+    <div class="course-card">
+      <i class="fas fa-child"></i>
+      <h4>Infant School</h4>
+      <div class="cert"><i class="fas fa-graduation-cap"></i> Grade 1 – 3</div>
+      <a href="#contact" class="view-btn">View This Programme <i class="fas fa-external-link-alt"></i></a>
+    </div>
+    <div class="course-card">
+      <i class="fas fa-book-reader"></i>
+      <h4>Junior School</h4>
+      <div class="cert"><i class="fas fa-graduation-cap"></i> Grade 4 – 7</div>
+      <a href="#contact" class="view-btn">View This Programme <i class="fas fa-external-link-alt"></i></a>
+    </div>
+    <div class="course-card">
+      <i class="fas fa-hiking"></i>
+      <h4>Trips &amp; Activities</h4>
+      <div class="cert"><i class="fas fa-graduation-cap"></i> Fun-Day Excursions</div>
+      <a href="#contact" class="view-btn">View This Programme <i class="fas fa-external-link-alt"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-banner reveal" id="stats">
+  <div class="stat-item">
+    <div class="stat-num" data-target="500">0</div>
+    <div class="stat-label">Students Enrolled</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" data-target="20">0</div>
+    <div class="stat-label">Qualified Teachers</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" data-target="15">0</div>
+    <div class="stat-label">Years of Excellence</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" data-target="98">0</div>
+    <div class="stat-label">% Pass Rate</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-section reveal" id="about">
+  <div class="about-image">
+    <img src="lb.jpeg" alt="Students at Lady Bird School"/>
+    <div class="about-badge">
+      <span class="big">15+</span>
+      <small>Years of<br>Excellence</small>
+    </div>
+  </div>
+  <div class="about-content">
+    <h2>About Us</h2>
+    <h3>A School That Cares About Every Child</h3>
+    <p>Lady Bird Pre and Junior School is a registered ECD centre and Junior School located at No. 6 Glamorgan, Queens Park East, Bulawayo, Zimbabwe. We aim to provide an excellent start for our learners by creating a safe, nurturing and stimulating learning environment.</p>
+    <p>Our school is endorsed by the relevant education authorities and follows an approved national curriculum while incorporating exciting extracurricular activities, school trips, and graduation ceremonies.</p>
+    <ul class="about-list">
+      <li><i class="fas fa-check-circle"></i> Registered &amp; Accredited ECD &amp; Junior School</li>
+      <li><i class="fas fa-check-circle"></i> Safe, Nurturing Learning Environment</li>
+      <li><i class="fas fa-check-circle"></i> Trips, Excursions &amp; Graduation Events</li>
+      <li><i class="fas fa-check-circle"></i> Monthly Fees – Affordable for All Families</li>
+    </ul>
+    <a href="#contact" class="read-more-btn">Enrol Now</a>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section reveal" id="gallery">
+  <p class="section-label">Memories &amp; Moments</p>
+  <h2 class="section-title">Our Gallery</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="lb.jpeg" alt="Students"/>
+      <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gallery-item">
+      <img src="lb2.jpeg" alt="Classroom"/>
+      <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gallery-item">
+      <img src="lb3.jpeg" alt="Learning"/>
+      <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gallery-item">
+      <img src="lb4.jpeg" alt="Activities"/>
+      <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=80" alt="Graduation"/>
+      <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=600&q=80" alt="Events"/>
+      <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section reveal" id="faq">
+  <ul class="faq-nav">
+    <li><a href="#gen">General</a></li>
+    <li><a href="#reg">Registrations</a></li>
+    <li><a href="#age">Age Limit</a></li>
+    <li><a href="#fees">Fees</a></li>
+    <li><a href="#assign">Assignments</a></li>
+  </ul>
+  <div>
+    <div class="faq-group" id="gen">
+      <h2>General</h2>
+      <div class="faq-item">
+        <div class="faq-q"><i class="fas fa-chevron-down"></i> What makes Lady Bird different from other schools?</div>
+        <div class="faq-a"><p>Lady Bird Pre and Junior School provides a warm, family-oriented learning environment with experienced teachers, a balanced curriculum, and strong community values focused on holistic child development.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><i class="fas fa-chevron-down"></i> What are your school hours?</div>
+        <div class="faq-a"><p>Our school day starts at 7:30 AM and ends at 1:00 PM. After-school care and activities are available until 5:00 PM for parents who need it.</p></div>
+      </div>
+    </div>
+    <div class="faq-group" id="reg">
+      <h2>Registrations</h2>
+      <div class="faq-item">
+        <div class="faq-q"><i class="fas fa-chevron-down"></i> I have registered but haven't received a confirmation. What do I do?</div>
+        <div class="faq-a"><p>Please contact us directly via WhatsApp or phone. Our team will confirm your registration status and assist you with the next steps.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><i class="fas fa-chevron-down"></i> What documents are needed for registration?</div>
+        <div class="faq-a"><p>You will need your child's birth certificate, immunisation card, and a passport-size photograph. Our office will provide a full checklist upon enquiry.</p></div>
+      </div>
+    </div>
+    <div class="faq-group" id="age">
+      <h2>Age Limit</h2>
+      <div class="faq-item">
+        <div class="faq-q"><i class="fas fa-chevron-down"></i> What is the age limit to enrol at Lady Bird?</div>
+        <div class="faq-a"><p>We accept children from 3 months of age (ECD Centre) all the way through to Grade 7 (approximately 12–13 years). Our school caters for all early childhood and junior school stages.</p></div>
+      </div>
+    </div>
+    <div class="faq-group" id="fees">
+      <h2>Fees</h2>
+      <div class="faq-item">
+        <div class="faq-q"><i class="fas fa-chevron-down"></i> How are fees structured?</div>
+        <div class="faq-a"><p>Fees are charged on a monthly basis. Please contact us directly or visit the school for the current fee schedule, as amounts may be updated each term based on grade level.</p></div>
+      </div>
+    </div>
+    <div class="faq-group" id="assign">
+      <h2>Assignments</h2>
+      <div class="faq-item">
+        <div class="faq-q"><i class="fas fa-chevron-down"></i> How are homework and assignments handled?</div>
+        <div class="faq-a"><p>Teachers provide daily homework diaries for all learners. Parents are strongly encouraged to review and sign homework daily to stay actively involved in their child's academic progress.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section reveal" id="contact">
+  <div class="contact-info">
+    <h2>Find Us</h2>
+    <h3>Get In Touch With Us</h3>
+    <div class="loc-card">
+      <h4>Lady Bird Pre and Junior School</h4>
+      <p><i class="fas fa-map-marker-alt"></i> No. 6 Glamorgan, Queens Park East, Bulawayo, Zimbabwe</p>
+    </div>
+    <div class="contact-bar">
+      <a href="tel:+263000000000"><i class="fas fa-phone"></i> +263 XXX XXX XXX</a>
+      <a href="https://wa.me/263000000000" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+      <a href="mailto:info@ladybirdschool.co.zw"><i class="fas fa-envelope"></i> info@ladybirdschool.co.zw</a>
+    </div>
+  </div>
+  <div class="contact-form">
+    <h3>Send Us a Message</h3>
+    <p class="sub">(<sup>**</sup>) Denotes the mandatory fields</p>
+    <div class="form-row">
+      <div class="form-g">
+        <label>First Name <sup>**</sup></label>
+        <input type="text" placeholder="name"/>
+      </div>
+      <div class="form-g">
+        <label>Surname <sup>**</sup></label>
+        <input type="text" placeholder="surname"/>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-g">
+        <label>Email <sup>**</sup></label>
+        <input type="email" placeholder="valid email"/>
+      </div>
+      <div class="form-g">
+        <label>Phone <sup>**</sup></label>
+        <input type="tel" placeholder="phone"/>
+      </div>
+    </div>
+    <div class="form-g">
+      <label>How Can We Help?</label>
+      <textarea placeholder="Type your message..."></textarea>
+    </div>
+    <button class="submit-btn">Send Message <i class="fas fa-paper-plane"></i></button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">
+        <div class="logo-icon">LB</div>
+        <div class="logo-text">
+          <span style="color:rgba(255,255,255,.6)">Lady Bird</span>
+          <span style="color:#fff">Pre &amp; Junior School</span>
+        </div>
+      </div>
+      <p>A registered ECD centre and Junior School in Queens Park East, Bulawayo, committed to giving every child an excellent start in life.</p>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#"><i class="fas fa-chevron-right"></i> Home</a></li>
+        <li><a href="#courses"><i class="fas fa-chevron-right"></i> Programmes</a></li>
+        <li><a href="#about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+        <li><a href="#gallery"><i class="fas fa-chevron-right"></i> Gallery</a></li>
+        <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Programmes</h4>
+      <ul>
+        <li><a href="#"><i class="fas fa-chevron-right"></i> ECD Centre</a></li>
+        <li><a href="#"><i class="fas fa-chevron-right"></i> Infant School</a></li>
+        <li><a href="#"><i class="fas fa-chevron-right"></i> Junior School</a></li>
+        <li><a href="#"><i class="fas fa-chevron-right"></i> After-School Activities</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Queens Park East, Bulawayo</a></li>
+        <li><a href="#"><i class="fas fa-phone"></i> +263 XXX XXX XXX</a></li>
+        <li><a href="#"><i class="fas fa-envelope"></i> info@ladybirdschool.co.zw</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Lady Bird Pre and Junior School. All rights reserved.</p>
+    <p>Queens Park East, Bulawayo, Zimbabwe</p>
+  </div>
+</footer>
+
+<a href="https://wa.me/263000000000" class="wa-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+// Hero Slider
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.dot');
+const texts = [
+  {h:'Begin Your Future<br>With Us', s:'Study With The Right School'},
+  {h:'Upgrade Your Skills<br>With Us', s:'Study With The Right School'},
+  {h:'Study With Us', s:"Let's Help You Start Your Career"}
+];
+let cur = 0;
+function goTo(i) {
+  slides[cur].classList.remove('active');
+  dots[cur].classList.remove('active');
+  cur = i;
+  slides[cur].classList.add('active');
+  dots[cur].classList.add('active');
+  document.getElementById('hero-h1').innerHTML = texts[i].h;
+  document.getElementById('hero-sub').textContent = texts[i].s;
+}
+dots.forEach(d => d.addEventListener('click', () => goTo(+d.dataset.i)));
+setInterval(() => goTo((cur+1) % slides.length), 5000);
+
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const a = q.nextElementSibling;
+    const isOpen = q.classList.contains('open');
+    document.querySelectorAll('.faq-q.open').forEach(o => {
+      o.classList.remove('open');
+      o.nextElementSibling.style.maxHeight = null;
+    });
+    if (!isOpen) {
+      q.classList.add('open');
+      a.style.maxHeight = a.scrollHeight + 'px';
+    }
+  });
+});
+
+// Scroll reveal
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('vis'); });
+}, {threshold: 0.1});
+document.querySelectorAll('.reveal').forEach(r => revealObs.observe(r));
+
+// Counter
+function animateNum(el) {
+  const target = +el.dataset.target;
+  let n = 0; const step = target / 60;
+  const iv = setInterval(() => {
+    n = Math.min(n + step, target);
+    el.textContent = Math.floor(n);
+    if(n >= target) clearInterval(iv);
+  }, 25);
+}
+const statsObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.querySelectorAll('.stat-num').forEach(animateNum);
+      statsObs.unobserve(e.target);
+    }
+  });
+}, {threshold: 0.3});
+document.querySelectorAll('#stats').forEach(s => statsObs.observe(s));
+</script>
+</body>
+</html>
